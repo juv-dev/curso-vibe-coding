@@ -1,0 +1,23 @@
+{
+  "name": "curso-vibe-coding",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Vibe coding course workspace: the luxe-estate Next.js app and its static design references",
+  "scripts": {
+    "build": "pnpm --filter luxe-estate run build",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test"
+  },
+  "license": "ISC",
+  "packageManager": "pnpm@11.1.2",
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@supabase/supabase-js": "2.98.0",
+    "@types/node": "20.19.39",
+    "@vitest/coverage-v8": "4.1.12",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12"
+  }
+}

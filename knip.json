@@ -1,0 +1,13 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "ignoreExportsUsedInFile": true,
+  "workspaces": {
+    ".": {
+      "entry": ["test/e2e/support/supabase-stub.mjs"],
+      "ignoreDependencies": ["@supabase/supabase-js"]
+    },
+    "luxe-estate": {
+      "ignoreDependencies": ["postcss"]
+    }
+  }
+}
