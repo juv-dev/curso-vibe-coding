@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
+import { getPageNumbers } from "../../src/pagination";
 
 type PaginationProps = {
   currentPage: number;
@@ -20,23 +21,7 @@ export default function Pagination({ currentPage, totalPages }: PaginationProps)
     return `${pathname}?${params.toString()}`;
   };
 
-  const getPageNumbers = (): (number | "ellipsis")[] => {
-    const pages: (number | "ellipsis")[] = [];
-    if (totalPages <= 7) {
-      for (let i = 1; i <= totalPages; i++) pages.push(i);
-    } else {
-      pages.push(1);
-      if (currentPage > 3) pages.push("ellipsis");
-      const start = Math.max(2, currentPage - 1);
-      const end = Math.min(totalPages - 1, currentPage + 1);
-      for (let i = start; i <= end; i++) pages.push(i);
-      if (currentPage < totalPages - 2) pages.push("ellipsis");
-      pages.push(totalPages);
-    }
-    return pages;
-  };
-
-  const pageNumbers = getPageNumbers();
+  const pageNumbers = getPageNumbers(currentPage, totalPages);
   const btnBase = "flex items-center gap-1 px-4 py-2 rounded-lg border text-sm font-medium transition-all bg-white";
   const btnActive = "border-nordic-dark/10 text-nordic-dark hover:border-mosque hover:text-mosque";
   const btnDisabled = "border-nordic-dark/5 text-nordic-muted opacity-40 cursor-not-allowed";
